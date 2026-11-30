@@ -10,8 +10,9 @@ import org.springframework.web.server.ResponseStatusException;
 import java.util.List;
 
 // OWN endpoints of this service (the API contract that other services depend on)
+// BREAKING CHANGE (Level 7): URL versioned from /api/users → /api/v2/users
 @RestController
-@RequestMapping("/api/users")
+@RequestMapping("/api/v2/users")
 public class UserController {
 
     private final UserService service;
