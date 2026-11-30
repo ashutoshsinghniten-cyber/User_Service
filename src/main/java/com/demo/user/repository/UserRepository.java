@@ -1,7 +1,7 @@
 package com.demo.user.repository;
 
 import com.demo.user.model.AddressDto;
-import com.demo.user.model.TagDto;
+import com.demo.user.model.DeviceDto;
 import com.demo.user.model.UserDto;
 import org.springframework.stereotype.Repository;
 
@@ -14,13 +14,14 @@ public class UserRepository {
 
     private final List<UserDto> data = List.of(
             new UserDto(1L, "Amit",  "amit@example.com",
-                    new AddressDto("12 MG Road",    "Mumbai", "Maharashtra", "400001"),
-                    List.of("+91-9876543210", "+91-9123456789"),
-                    List.of(new TagDto("role", "admin"), new TagDto("plan", "premium"))),
+                    new AddressDto("12 MG Road", "Mumbai", "Maharashtra", "400001"),
+                    List.of("ADMIN", "USER"),
+                    List.of(new DeviceDto("d-001", "Mobile", "2026-11-27"),
+                            new DeviceDto("d-002", "Laptop", "2026-11-26"))),
             new UserDto(2L, "Priya", "priya@example.com",
-                    new AddressDto("45 Park Street", "Delhi",  "Delhi",       "110001"),
-                    List.of("+91-9000012345"),
-                    List.of(new TagDto("role", "customer"), new TagDto("plan", "free"))));
+                    new AddressDto("45 Park Street", "Delhi", "Delhi", "110001"),
+                    List.of("USER"),
+                    List.of(new DeviceDto("d-003", "Tablet", "2026-11-25"))));
 
     public List<UserDto> findAll() {
         return data;
