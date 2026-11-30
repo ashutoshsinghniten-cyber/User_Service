@@ -1,9 +1,11 @@
 package com.demo.user.controller;
 
+import com.demo.user.model.ApiResponse;
 import com.demo.user.model.UserDto;
 import com.demo.user.service.UserService;
-import org.springframework.http.ResponseEntity;
+import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -19,14 +21,15 @@ public class UserController {
     }
 
     @GetMapping
-    public List<UserDto> getAll() {
-        return service.getAll();
+    public ApiResponse<List<UserDto>> getAll() {
+        List<UserDto> users = service.getAll();
+        return new ApiResponse<>(users, "success", "Users fetched", System.currentTimeMillis(), users.size());
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserDto> getById(@PathVariable Long id) {
+    public ApiResponse<UserDto> getById(@PathVariable Long id) {
         return service.getById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+                .map(u -> new ApiResponse<>(u, "success", "User found", System.currentTimeMillis(), 1))
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
     }
 }
