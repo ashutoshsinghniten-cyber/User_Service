@@ -1,6 +1,6 @@
 package com.demo.user.repository;
 
-import com.demo.user.model.SkillDto;
+import com.demo.user.model.ProjectDto;
 import com.demo.user.model.UserDto;
 import org.springframework.stereotype.Repository;
 
@@ -13,13 +13,12 @@ public class UserRepository {
 
     private final List<UserDto> data = List.of(
             new UserDto(1L, "Amit", "amit@example.com",
-                    List.of("Hindi", "English", "Marathi"),
-                    List.of(new SkillDto("Java", "Expert"),
-                            new SkillDto("Spring Boot", "Intermediate"))),
+                    List.of("Gold", "Top Contributor"),
+                    List.of(new ProjectDto("E-Commerce App", "Spring Boot", "6 months"),
+                            new ProjectDto("Chat App",       "React",       "3 months"))),
             new UserDto(2L, "Priya", "priya@example.com",
-                    List.of("Hindi", "English"),
-                    List.of(new SkillDto("Python", "Expert"),
-                            new SkillDto("React", "Beginner"))));
+                    List.of("Silver"),
+                    List.of(new ProjectDto("ML Pipeline", "Python", "4 months"))));
 
     public List<UserDto> findAll() {
         return data;
