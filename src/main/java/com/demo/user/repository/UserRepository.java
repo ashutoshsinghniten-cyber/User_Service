@@ -1,7 +1,9 @@
 package com.demo.user.repository;
 
-import com.demo.user.model.ProjectDto;
+import com.demo.user.model.AddressDto;
+import com.demo.user.model.PreferencesDto;
 import com.demo.user.model.UserDto;
+import com.demo.user.model.UserRole;
 import com.demo.user.model.UserStatus;
 import org.springframework.stereotype.Repository;
 
@@ -13,15 +15,20 @@ import java.util.Optional;
 public class UserRepository {
 
     private final List<UserDto> data = List.of(
-            new UserDto(1L, "Amit", "amit@example.com",
-                    List.of("Gold", "Top Contributor"),
-                    List.of(new ProjectDto("E-Commerce App", "Spring Boot", "6 months"),
-                            new ProjectDto("Chat App",       "React",       "3 months")),
-                    UserStatus.ACTIVE),
-            new UserDto(2L, "Priya", "priya@example.com",
-                    List.of("Silver"),
-                    List.of(new ProjectDto("ML Pipeline", "Python", "4 months")),
-                    UserStatus.INACTIVE));
+            new UserDto(
+                    1L, "Amit", "Kumar", "amit@example.com", "+91-9876543210",
+                    new AddressDto("12 MG Road", "Mumbai", "Maharashtra", "400001"),
+                    new PreferencesDto("Hindi", "Asia/Kolkata", true),
+                    UserStatus.ACTIVE, UserRole.ADMIN,
+                    List.of("READ", "WRITE", "DELETE"),
+                    1700000000000L, 1700000001000L),
+            new UserDto(
+                    2L, "Priya", "Sharma", "priya@example.com", "+91-9123456789",
+                    new AddressDto("45 Park Street", "Delhi", "Delhi", "110001"),
+                    new PreferencesDto("English", "Asia/Kolkata", false),
+                    UserStatus.INACTIVE, UserRole.CUSTOMER,
+                    List.of("READ"),
+                    1700000002000L, 1700000003000L));
 
     public List<UserDto> findAll() {
         return data;
