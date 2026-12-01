@@ -32,12 +32,12 @@ public class RemoteCallService {
 
     // ---- calls order-service (port 8081) ----
     public List<OrderDto> getAllOrders() {
-        return requireBody(rest.exchange(orderUrl + "/api/orders", HttpMethod.GET, null,
+        return requireBody(rest.exchange(orderUrl + "/api/v3/orders", HttpMethod.GET, null,
                 new ParameterizedTypeReference<List<OrderDto>>() {}).getBody(), "/api/orders");
     }
 
     public OrderDto getOrderById(Long id) {
-        return requireBody(rest.getForObject(orderUrl + "/api/orders/" + id, OrderDto.class), "/api/orders/" + id);
+        return requireBody(rest.getForObject(orderUrl + "/api/v3/orders/" + id, OrderDto.class), "/api/v3/orders/" + id);
     }
 
     // ---- calls product-service (port 8082) ----
